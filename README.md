@@ -120,7 +120,7 @@ Student-Registration-System
 1️⃣ Clone the repository
 
 ```bash
-git clone https://github.com/abhay-tiwari-iphtech/StudentForm
+git clone https://github.com/abhayyy30/Student-Form
 ```
 
 2️⃣ Open the project folder
