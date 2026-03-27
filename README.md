@@ -163,5 +163,3 @@ Possible improvements for this project:
 
 **Abhay Tiwari**
 
-GitHub:
-[https://github.com/abhay-tiwari-iphtech](https://github.com/abhay-tiwari-iphtech)
