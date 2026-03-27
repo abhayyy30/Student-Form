@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Registration</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #cfe9ff, #9fd3ff, #6fb8ff);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 950px;
+        display: flex;
+        background: #fff;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 25px 50px rgba(0, 0, 80, 0.2);
+      }
+
+      /* LEFT PANEL */
+      .left {
+        width: 40%;
+        background: linear-gradient(160deg, #0d6efd, #0a58ca, #084298);
+        padding: 40px;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+      }
+
+      .left img {
+        width: 80%;
+        max-width: 230px;
+        margin-top: 20px;
+      }
+
+      .left h2 {
+        margin-bottom: 10px;
+      }
+
+      .left p {
+        font-size: 14px;
+        opacity: 0.9;
+      }
+
+      /* RIGHT PANEL */
+      .right {
+        width: 60%;
+        padding: 40px 50px;
+        background: #f4f9ff;
+      }
+
+      .right h3 {
+        margin-bottom: 20px;
+        color: #0a58ca;
+      }
+
+      .form-group {
+        margin-bottom: 15px;
+        width: 100%;
+      }
+
+      label {
+        font-size: 14px;
+        margin-bottom: 5px;
+        display: block;
+        color: #0a3d62;
+        font-weight: 500;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid #b6d4fe;
+        outline: none;
+        transition: 0.3s;
+        font-size: 14px;
+        background-color: #fff;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 6px rgba(13, 110, 253, 0.3);
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 80px;
+      }
+      .abc {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      /* FIXED SELECT STYLING */
+      select {
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230d6efd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        background-size: 16px;
+        padding-right: 35px;
+        cursor: pointer;
+        height: 42px;
+      }
+
+      .row {
+        display: flex;
+        gap: 15px;
+        width: 100%;
+      }
+
+      .row .form-group {
+        flex: 1;
+      }
+
+      .gender-options {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        padding: 5px 0;
+      }
+      .gender-options label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        margin-bottom: 0;
+        font-weight: normal;
+      }
+      .gender-options input[type="radio"] {
+        width: auto;
+        margin: 0;
+        accent-color: #0d6efd;
+      }
+      button {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(90deg, #0d6efd, #084298);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-top: 15px;
+        font-weight: 600;
+        transition: 0.3s;
+        font-size: 16px;
+      }
+      button:hover {
+        background: linear-gradient(90deg, #084298, #052c65);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(13, 110, 253, 0.3);
+      }
+      .error {
+        color: #dc3545;
+        font-size: 12px;
+        margin-top: 3px;
+        min-height: 18px;
+      }
+
+      .table-container {
+        width: 100%;
+        max-width: 950px;
+        margin-top: 40px;
+        background: #ffffff;
+        padding: 35px;
+        border-radius: 20px;
+        box-shadow: 0 20px 45px rgba(0, 0, 80, 0.12);
+      }
+
+      .table-container h3 {
+        margin-bottom: 25px;
+        color: #0a58ca;
+        text-align: center;
+        font-size: 22px;
+      }
+
+      /* Make table scrollable if too large */
+      .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+      }
+
+      #studentTable {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 800px;
+      }
+
+      #studentTable thead {
+        background: linear-gradient(90deg, #0d6efd, #084298);
+      }
+
+      #studentTable th {
+        color: #fff;
+        padding: 14px 10px;
+        font-size: 14px;
+        font-weight: 600;
+        text-align: center;
+      }
+
+      #studentTable td {
+        padding: 12px 10px;
+        border-bottom: 1px solid #e9f2ff;
+        text-align: center;
+        font-size: 14px;
+        color: #0a3d62;
+      }
+
+      #studentTable tbody tr {
+        transition: 0.3s ease;
+      }
+
+      #studentTable tbody tr:hover {
+        background: #f0f7ff;
+        transform: scale(1.01);
+      }
+
+      #studentTable tbody tr:nth-child(even) {
+        background: #f9fbff;
+      }
+
+      @media (max-width: 992px) {
+        .container {
+          flex-direction: column;
+          border-radius: 20px;
+        }
+
+        .left,
+        .right {
+          width: 100%;
+        }
+
+        .left {
+          padding: 30px 20px;
+        }
+
+        .right {
+          padding: 30px 20px;
+        }
+
+        .left img {
+          max-width: 200px;
+        }
+      }
+
+      @media (max-width: 576px) {
+        body {
+          padding: 10px;
+        }
+
+        .container {
+          border-radius: 15px;
+        }
+
+        .left {
+          padding: 25px 15px;
+        }
+
+        .right {
+          padding: 25px 15px;
+        }
+
+        .row {
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .gender-options {
+          flex-wrap: wrap;
+          gap: 15px;
+        }
+
+        button {
+          padding: 10px;
+          font-size: 14px;
+        }
+      }
+      /* TABLE RESPONSIVE */
+      .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+      }
+
+      @media (max-width: 768px) {
+        .table-container {
+          padding: 20px;
+        }
+
+        #studentTable {
+          min-width: 900px;
+        }
+
+        #studentTable th,
+        #studentTable td {
+          font-size: 13px;
+          padding: 10px;
+        }
+      }
+      #studentTable button {
+        padding: 6px 10px;
+        font-size: 12px;
+        margin: 2px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      .editBtn {
+        background: #0d6efd;
+        color: white;
+      }
+
+      .deleteBtn {
+        background: #dc3545;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="left">
+        <h2>Welcome Student</h2>
+        <p>Register to access your dashboard and manage courses.</p>
+        <p style="margin-top: 15px; font-size: 12px">All fields are required</p>
+        <img src="undraw_learning_qt7d.svg" alt="Learning" />
+      </div>
+
+      <div class="right">
+        <h3>Student Registration</h3>
+
+        <form id="studentForm">
+          <div class="row">
+            <div class="form-group">
+              <label>First Name *</label>
+              <input
+                type="text"
+                id="firstName"
+                placeholder="Enter first name"
+              />
+              <div class="error" id="firstNameError"></div>
+            </div>
+
+            <div class="form-group">
+              <label>Last Name *</label>
+              <input type="text" id="lastName" placeholder="Enter last name" />
+              <div class="error" id="lastNameError"></div>
+            </div>
+          </div>
+          <div class="abc">
+            <div class="form-group">
+              <label>Gender *</label>
+              <div class="gender-options">
+                <label
+                  ><input type="radio" name="gender" value="Male" /> Male</label
+                >
+                <label
+                  ><input type="radio" name="gender" value="Female" />
+                  Female</label
+                >
+                <label
+                  ><input type="radio" name="gender" value="Other" />
+                  Other</label
+                >
+              </div>
+              <div class="error" id="genderError"></div>
+            </div>
+
+            <div class="form-group">
+              <label>Date of Birth *</label>
+              <input type="date" id="dob" placeholder="dob" />
+              <div class="error" id="dobError"></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Email *</label>
+            <input type="text" id="email" placeholder="student@example.com" />
+            <div class="error" id="emailError"></div>
+          </div>
+
+          <div class="row">
+            <div class="form-group">
+              <label>Student ID *</label>
+              <input type="text" id="studentId" placeholder="e.g., STU001" />
+              <div class="error" id="studentIdError"></div>
+            </div>
+
+            <div class="form-group">
+              <label>Phone *</label>
+              <input
+                type="tel"
+                id="phone"
+                placeholder="1234567890"
+                maxlength="10"
+              />
+              <div class="error" id="phoneError"></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Courses *</label>
+            <select id="course">
+              <option value="">Select a Course</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Information Technology">
+                Information Technology
+              </option>
+              <option value="Electronics">Electronics</option>
+              <option value="Mechanical">Mechanical</option>
+            </select>
+            <div class="error" id="courseError"></div>
+          </div>
+
+          <div class="form-group">
+            <label>Address *</label>
+            <textarea
+              id="address"
+              placeholder="Enter your complete address"
+            ></textarea>
+            <div class="error" id="addressError"></div>
+          </div>
+          <div class="row">
+            <div class="form-group">
+              <label>State *</label>
+              <select type="text" id="state" placeholder="Enter state"></select>
+              <div class="error" id="stateError"></div>
+            </div>
+
+            <div class="form-group">
+              <label>District *</label>
+              <select
+                type="text"
+                id="district"
+                placeholder="Enter district"
+              ></select>
+              <div class="error" id="districtError"></div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="form-group">
+              <label>City *</label>
+              <input type="text" id="city" placeholder="Enter city name" />
+              <div class="error" id="cityError"></div>
+            </div>
+
+            <div class="form-group">
+              <label>Password *</label>
+              <input
+                type="password"
+                id="password"
+                placeholder="Minimum 6 characters"
+              />
+              <div class="error" id="passwordError"></div>
+            </div>
+            <div class="form-group">
+              <label>Confirm Password *</label>
+              <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Re-enter password"
+              />
+              <div class="error" id="confirmPasswordError"></div>
+            </div>
+          </div>
+          <div
+            id="successMessage"
+            style="
+              display: none;
+              background: #d1e7dd;
+              color: #0f5132;
+              padding: 10px;
+              border-radius: 6px;
+              margin-bottom: 15px;
+              font-size: 14px;
+            "
+          >
+            Student registered successfully!
+          </div>
+          <button type="submit" id="submitBtn">Register</button>
+        </form>
+      </div>
+    </div>
+    <!-- NEW TABLE CONTAINER -->
+    <div class="table-container">
+      <h3>Registered Students</h3>
+
+      <div class="table-wrapper">
+        <table id="studentTable">
+          <thead>
+            <tr>
+              <th>Full Name</th>
+              <th>Gender</th>
+              <th>DOB</th>
+              <th>Email</th>
+              <th>Student ID</th>
+              <th>Phone</th>
+              <th>Course</th>
+              <th>City</th>
+              <th>Address</th>
+              <th>State</th>
+              <th>District</th>
+              <th>Password</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <script>
+      let editingRow = null;
+      document
+        .getElementById("studentForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          let isValid = true;
+
+          function setError(id, message) {
+            document.getElementById(id).innerText = message;
+            if (message !== "") isValid = false;
+          }
+
+          document
+            .querySelectorAll(".error")
+            .forEach((el) => (el.innerText = ""));
+
+          let firstName = document.getElementById("firstName").value.trim();
+          let lastName = document.getElementById("lastName").value.trim();
+          let dob = document.getElementById("dob").value;
+          let email = document.getElementById("email").value.trim();
+          let studentId = document.getElementById("studentId").value.trim();
+          let phone = document.getElementById("phone").value.trim();
+          let course = document.getElementById("course").value;
+          let address = document.getElementById("address").value.trim();
+          let state = document.getElementById("state").value;
+          let district = document.getElementById("district").value;
+          let city = document.getElementById("city").value.trim();
+          let password = document.getElementById("password").value;
+          let gender = document.querySelector('input[name="gender"]:checked');
+          let confirmPassword =
+            document.getElementById("confirmPassword").value;
+          let namePattern = /^[A-Za-z]+$/;
+          let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+          let studentIdPattern = /^STU\d{3}$/;
+          let phonePattern = /^[0-9]{10}$/;
+          let passwordPattern = /^.{6,}$/;
+          if (firstName === "") {
+            setError("firstNameError", "First name is required");
+          } else if (!namePattern.test(firstName)) {
+            setError("firstNameError", "Only letters allowed");
+          }
+          if (lastName === "") {
+            setError("lastNameError", "Last name is required");
+          } else if (!namePattern.test(lastName)) {
+            setError("lastNameError", "Only letters allowed");
+          }
+          if (!gender) {
+            setError("genderError", "Please select gender");
+          }
+          if (dob === "") {
+            setError("dobError", "Date of birth is required");
+          }
+          if (email === "") {
+            setError("emailError", "Email is required");
+          } else if (!emailPattern.test(email)) {
+            setError("emailError", "Enter valid email");
+          }
+          if (studentId === "") {
+            setError("studentIdError", "Student ID is required");
+          } else if (!studentIdPattern.test(studentId)) {
+            setError("studentIdError", "Format should be STU001");
+          }
+          if (phone === "") {
+            setError("phoneError", "Phone number is required");
+          } else if (!phonePattern.test(phone)) {
+            setError("phoneError", "Enter valid 10 digit number");
+          }
+          if (course === "") {
+            setError("courseError", "Please select a course");
+          }
+          if (address === "") {
+            setError("addressError", "Address is required");
+          }
+          if (state === "") {
+            setError("stateError", "Please select state");
+          }
+
+          if (district === "") {
+            setError("districtError", "Please select district");
+          }
+          if (city === "") {
+            setError("cityError", "City is required");
+          }
+          if (password === "") {
+            setError("passwordError", "Password is required");
+          } else if (!passwordPattern.test(password)) {
+            setError("passwordError", "Minimum 6 characters required");
+          }
+          if (confirmPassword === "") {
+            setError("confirmPasswordError", "Confirm password is required");
+          } else if (confirmPassword !== password) {
+            setError("confirmPasswordError", "Passwords do not match");
+          }
+          if (isValid) {
+            if (editingRow) {
+              // UPDATE EXISTING ROW
+              editingRow.cells[0].innerText = firstName + " " + lastName;
+              editingRow.cells[1].innerText = gender.value;
+              editingRow.cells[2].innerText = dob;
+              editingRow.cells[3].innerText = email;
+              editingRow.cells[4].innerText = studentId;
+              editingRow.cells[5].innerText = phone;
+              editingRow.cells[6].innerText = course;
+              editingRow.cells[7].innerText = city;
+              editingRow.cells[8].innerText = address;
+              editingRow.cells[9].innerText = state;
+              editingRow.cells[10].innerText = district;
+              editingRow.cells[11].innerText = "*".repeat(password.length);
+
+              editingRow = null;
+              document.getElementById("submitBtn").innerText = "Register";
+            } else {
+              // CREATE NEW ROW
+              const tableBody = document.querySelector("#studentTable tbody");
+              const newRow = tableBody.insertRow();
+
+              newRow.innerHTML = `
+<td>${firstName} ${lastName}</td>
+<td>${gender.value}</td>
+<td>${dob}</td>
+<td>${email}</td>
+<td>${studentId}</td>
+<td>${phone}</td>
+<td>${course}</td>
+<td>${city}</td>
+<td>${address}</td>
+<td>${state}</td>
+<td>${district}</td>
+<td>${"*".repeat(password.length)}</td>
+<td>
+<button class="editBtn">Edit</button>
+<button class="deleteBtn">Delete</button>
+</td>
+`;
+            }
+
+            document.getElementById("studentForm").reset();
+            document.getElementById("successMessage").innerText =
+              "Student registered successfully!";
+            document.getElementById("successMessage").style.display = "block";
+
+            setTimeout(() => {
+              document.getElementById("successMessage").style.display = "none";
+            }, 3000);
+          }
+          document.addEventListener("click", function (e) {
+            if (e.target.classList.contains("editBtn")) {
+              editingRow = e.target.closest("tr");
+
+              let cells = editingRow.cells;
+
+              let fullName = cells[0].innerText.split(" ");
+
+              document.getElementById("firstName").value = fullName[0];
+              document.getElementById("lastName").value = fullName[1];
+              document.getElementById("dob").value = cells[2].innerText;
+              document.getElementById("email").value = cells[3].innerText;
+              document.getElementById("studentId").value = cells[4].innerText;
+              document.getElementById("phone").value = cells[5].innerText;
+              document.getElementById("course").value = cells[6].innerText;
+              document.getElementById("city").value = cells[7].innerText;
+              document.getElementById("address").value = cells[8].innerText;
+              document.getElementById("state").value = cells[9].innerText;
+              document.getElementById("district").value = cells[10].innerText;
+              document.getElementById("password").value = "";
+              document.getElementById("confirmPassword").value = "";
+
+              let genderValue = cells[1].innerText;
+              document.querySelector(
+                `input[name="gender"][value="${genderValue}"]`,
+              ).checked = true;
+              document.getElementById("submitBtn").innerText = "Update";
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+            if (e.target.classList.contains("deleteBtn")) {
+              let row = e.target.closest("tr");
+
+              if (confirm("Are you sure you want to delete this student?")) {
+                row.remove();
+              }
+            }
+          });
+        });
+    </script>
+    <script src="./district.js"></script>
+  </body>
+</html>
